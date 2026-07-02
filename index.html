@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ffd6e8,#ffe5ec,#fff0f5,#ffe6f2);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+    position:relative;
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    background:rgba(255,255,255,.28);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 10px 40px rgba(0,0,0,.15);
+}
+
+.title{
+    color:#ff2e63;
+    font-size:55px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.08);}
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:22px;
+    color:#444;
+    line-height:1.7;
+}
+
+.teddy{
+    font-size:140px;
+    animation:bounce 2s infinite;
+    margin:15px;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+}
+
+.btn{
+    margin-top:30px;
+    background:#ff4f8b;
+    color:white;
+    border:none;
+    padding:15px 40px;
+    border-radius:40px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ff1f6d;
+}
+
+.hidden{
+    display:none;
+    margin-top:25px;
+    font-size:30px;
+    color:#ff006e;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.float{
+    position:absolute;
+    font-size:30px;
+    animation:float 8s linear infinite;
+    opacity:.85;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+10%{opacity:1;}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.footer{
+margin-top:25px;
+color:#555;
+font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">I'm Sorry ❤️</div>
+
+<div class="teddy">🧸</div>
+
+<div class="subtitle">
+My Love 💖<br><br>
+
+I know I made a mistake and I'm truly sorry.<br>
+You mean the world to me 🌎❤️<br>
+Please forgive me...<br><br>
+
+🌹💖🧸✨💞🌸
+</div>
+
+<button class="btn" onclick="showLove()">
+Click Here 💕
+</button>
+
+<div id="message" class="hidden">
+🥺 I Promise I'll Fix my mistakes And Make You Smile Again ❤️<br><br>
+💖 I Love You Forever Meri Rasmalai 💖
+</div>
+
+<div class="footer">
+🌹 Made with Love 🧸
+</div>
+
+</div>
+
+<script>
+
+function showLove(){
+document.getElementById("message").style.display="block";
+
+for(let i=0;i<80;i++){
+createSticker();
+}
+}
+
+const emojis=[
+"❤️","💖","💕","💞","💓","💗",
+"🌹","🌸","✨","⭐","💐","🧸",
+"😘","🥺","💝","🌷","🎀","💘"
+];
+
+function createSticker(){
+
+let s=document.createElement("div");
+s.className="float";
+s.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(5+Math.random()*5)+"s";
+s.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},10000);
+
+}
+
+setInterval(createSticker,400);
+
+</script>
+
+</body>
+</html>
